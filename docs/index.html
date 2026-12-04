@@ -128,7 +128,14 @@ h1 em{display:block;color:var(--hot)}
 #loop .track{fill:none;stroke:var(--ink);stroke-width:1.2}
 #loop .prog{fill:none;stroke:var(--hot);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .5s ease}
 #loop .chev{fill:none;stroke:var(--ink);stroke-width:1.2}
-#loop .mv{cursor:pointer}
+#loop .mv{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#loop .mv .hit{fill:transparent;stroke:none;pointer-events:all}
+#loop .mv:hover circle{stroke:var(--hot);stroke-width:2}
+#loop .mv:focus-visible circle{stroke:var(--hot);stroke-width:3}
+.mvcap{display:none;margin:6px 0 0;min-height:3.1em;font:400 13.5px/1.4 var(--body);color:var(--soft);text-align:center}
+.mvcap b{display:block;font:600 11px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--hot)}
+.js .mvcap{display:block}
+@media (max-width:879px){.sys-l{display:contents}}
 #loop .mv circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2;transition:fill .25s}
 #loop .mv .n{font:600 11px var(--sans);transition:fill .25s}
 #loop .mv.lit circle{fill:var(--ink)} #loop .mv.lit .n{fill:var(--paper)}
@@ -152,6 +159,7 @@ h1 em{display:block;color:var(--hot)}
 .js .prob.on{display:block}
 .js .prob [data-m]{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
 .js .prob [data-m].in{opacity:1;transform:none}
+.js .prob [data-m].now{background:var(--tint);box-shadow:0 0 0 10px var(--tint);transition:opacity .45s,transform .45s,background .3s,box-shadow .3s}
 .row{padding:14px 0 16px;border-top:1px solid var(--rule)}
 .prob .row:first-child{border-top:1px solid var(--ink)}
 .rl{margin-bottom:8px;color:var(--ink)}
@@ -327,14 +335,15 @@ h1 em{display:block;color:var(--hot)}
           <path class="prog" pathLength="100" d="M45 60H315A40 40 0 0 1 315 140H45A40 40 0 0 1 45 60Z"/>
           <path class="chev" d="M87 56l5 4l-5 4M177 56l5 4l-5 4M267 56l5 4l-5 4M351 97l4 5l4-5M236 136l-5 4l5 4M131 136l-5 4l5 4M1 103l4-5l4 5"/>
           <text class="mid" x="180" y="104">one loop, every problem</text>
-          <g class="mv" data-m="1" tabindex="0" role="button" aria-label="Move 1, Reframe"><circle cx="45" cy="60" r="11"/><text class="n" x="45" y="64">1</text><text x="45" y="41">Reframe</text></g>
-          <g class="mv" data-m="2" tabindex="0" role="button" aria-label="Move 2, Split"><circle cx="135" cy="60" r="11"/><text class="n" x="135" y="64">2</text><text x="135" y="41">Split</text></g>
-          <g class="mv" data-m="3" tabindex="0" role="button" aria-label="Move 3, Find the bottleneck"><circle cx="225" cy="60" r="11"/><text class="n" x="225" y="64">3</text><text x="225" y="41">Bottleneck</text></g>
-          <g class="mv" data-m="4" tabindex="0" role="button" aria-label="Move 4, Compared to what"><circle cx="315" cy="60" r="11"/><text class="n" x="315" y="64">4</text><text x="315" y="28">Compared</text><text x="315" y="41">to what?</text></g>
-          <g class="mv" data-m="5" tabindex="0" role="button" aria-label="Move 5, Price it"><circle cx="285" cy="140" r="11"/><text class="n" x="285" y="144">5</text><text x="285" y="166">Price it</text></g>
-          <g class="mv" data-m="6" tabindex="0" role="button" aria-label="Move 6, Who does what"><circle cx="180" cy="140" r="11"/><text class="n" x="180" y="144">6</text><text x="180" y="166">Who does what</text></g>
-          <g class="mv" data-m="7" tabindex="0" role="button" aria-label="Move 7, Cut"><circle cx="75" cy="140" r="11"/><text class="n" x="75" y="144">7</text><text x="75" y="166">Cut</text></g>
+          <g class="mv" data-m="1" tabindex="0" role="button" aria-label="Move 1, Reframe"><rect class="hit" x="10" y="16" width="70" height="60"/><circle cx="45" cy="60" r="11"/><text class="n" x="45" y="64">1</text><text x="45" y="41">Reframe</text></g>
+          <g class="mv" data-m="2" tabindex="0" role="button" aria-label="Move 2, Split"><rect class="hit" x="100" y="16" width="70" height="60"/><circle cx="135" cy="60" r="11"/><text class="n" x="135" y="64">2</text><text x="135" y="41">Split</text></g>
+          <g class="mv" data-m="3" tabindex="0" role="button" aria-label="Move 3, Find the bottleneck"><rect class="hit" x="190" y="16" width="70" height="60"/><circle cx="225" cy="60" r="11"/><text class="n" x="225" y="64">3</text><text x="225" y="41">Bottleneck</text></g>
+          <g class="mv" data-m="4" tabindex="0" role="button" aria-label="Move 4, Compared to what"><rect class="hit" x="280" y="16" width="70" height="60"/><circle cx="315" cy="60" r="11"/><text class="n" x="315" y="64">4</text><text x="315" y="28">Compared</text><text x="315" y="41">to what?</text></g>
+          <g class="mv" data-m="5" tabindex="0" role="button" aria-label="Move 5, Price it"><rect class="hit" x="250" y="126" width="70" height="48"/><circle cx="285" cy="140" r="11"/><text class="n" x="285" y="144">5</text><text x="285" y="166">Price it</text></g>
+          <g class="mv" data-m="6" tabindex="0" role="button" aria-label="Move 6, Who does what"><rect class="hit" x="145" y="126" width="70" height="48"/><circle cx="180" cy="140" r="11"/><text class="n" x="180" y="144">6</text><text x="180" y="166">Who does what</text></g>
+          <g class="mv" data-m="7" tabindex="0" role="button" aria-label="Move 7, Cut"><rect class="hit" x="40" y="126" width="70" height="48"/><circle cx="75" cy="140" r="11"/><text class="n" x="75" y="144">7</text><text x="75" y="166">Cut</text></g>
         </svg>
+        <figcaption class="mvcap" id="mvcap" aria-live="polite"></figcaption>
       </figure>
       <p class="trade">The trade calls this: problem framing, systems design, constraint analysis, baseline and holdout tests, unit economics, cost per outcome, multi-agent orchestration, model routing.</p>
     </div>
@@ -474,6 +483,11 @@ h1 em{display:block;color:var(--hot)}
   d.documentElement.classList.add('js');
   var still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function reveal(el,top){
+    if(!el) return; var r=el.getBoundingClientRect();
+    if(r.top>window.innerHeight-170) window.scrollBy({top:r.top-(top||0)-Math.round(window.innerHeight*.35), behavior:still?'auto':'smooth'});
+  }
+
   /* Q1: the staircase */
   var stair=$('#stair'), steps=$$('.step'), sts=$$('.st',stair), next=$('#next'), cur=2;
   function setStep(n){
@@ -482,15 +496,33 @@ h1 em{display:block;color:var(--hot)}
     sts.forEach(function(a,i){ if(i===n-1) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current'); });
     next.textContent = n<4 ? 'Climb to step '+(n+1) : 'Back to step one';
   }
-  sts.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); setStep(+a.getAttribute('data-s'));}); a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault(); a.click();}});});
-  next.addEventListener('click',function(){setStep(cur<4?cur+1:1);});
+  sts.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); setStep(+a.getAttribute('data-s')); reveal(steps[cur-1]);}); a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault(); a.click();}});});
+  next.addEventListener('click',function(){setStep(cur<4?cur+1:1); reveal(steps[cur-1]);});
   setStep(2);
 
   /* Q2: the loop writes the map */
   var FR=[0,11.37,22.75,34.12,53.8,67.07,80.34], prog=$('#loop .prog'), mvs=$$('#loop .mv'), 
       picks=$$('#picker a'), probs=$$('.prob'), active=null, timers=[], touched=false;
+  var capEl=$('#mvcap'), fig=$('.loopfig'), HINT='Press a number to walk the map one move at a time.';
+  function cap(k){
+    if(!capEl) return;
+    var row=k&&active?$('[data-m="'+k+'"]',active):null, rl=row?$('.rl',row):null;
+    if(!rl){capEl.textContent=HINT;return;}
+    var q=$('q',rl), name='';
+    [].forEach.call(rl.childNodes,function(n){if(n.nodeType===3) name+=n.nodeValue;});
+    capEl.innerHTML=''; var b=d.createElement('b'); b.textContent=k+' \u00b7 '+name.trim(); capEl.appendChild(b);
+    capEl.appendChild(d.createTextNode(q?q.textContent:''));
+  }
+  function mark(k){ if(active) $$('[data-m]',active).forEach(function(el){el.classList.toggle('now',+el.getAttribute('data-m')===k)}); }
+  function show(k){
+    var row=active&&$('[data-m="'+k+'"]',active); if(!row) return;
+    var r=row.getBoundingClientRect(), top=(getComputedStyle(fig).position==='sticky'?fig.offsetHeight:0)+22;
+    var by = r.top<top ? r.top-top : (r.bottom>window.innerHeight-12 ? Math.min(r.top-top, r.bottom-window.innerHeight+40) : 0);
+    if(by) window.scrollBy({top:by, behavior:still?'auto':'smooth'});
+  }
   function stage(k,done){
     if(!active) return;
+    cap(done?0:k);
     $$('[data-m]',active).forEach(function(el){el.classList.toggle('in',+el.getAttribute('data-m')<=k)});
     active.classList.toggle('at1',k>=1); active.classList.toggle('at3',k>=3);
     mvs.forEach(function(g,i){g.classList.toggle('lit',i<k); g.classList.toggle('cur',i===k-1&&!done)});
@@ -498,7 +530,7 @@ h1 em{display:block;color:var(--hot)}
   }
   function clear(){timers.forEach(clearTimeout); timers=[];}
   function pick(n,play){
-    clear();
+    clear(); if(active) mark(0);
     probs.forEach(function(p,i){p.classList.toggle('on',i===n-1)});
     picks.forEach(function(a,i){a.classList.toggle('on',i===n-1); a.setAttribute('aria-pressed',i===n-1)});
     active=probs[n-1];
@@ -507,9 +539,9 @@ h1 em{display:block;color:var(--hot)}
     for(var k=1;k<=7;k++) (function(k){timers.push(setTimeout(function(){stage(k)},150+(k-1)*400))})(k);
     timers.push(setTimeout(function(){stage(7,true)},150+7*400));
   }
-  picks.forEach(function(a){a.setAttribute('role','button'); a.addEventListener('click',function(e){e.preventDefault(); touched=true; pick(+a.getAttribute('data-p'),true);}); a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault(); a.click();}});});
+  picks.forEach(function(a){a.setAttribute('role','button'); a.addEventListener('click',function(e){e.preventDefault(); touched=true; pick(+a.getAttribute('data-p'),true); reveal($('#map'));}); a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault(); a.click();}});});
   mvs.forEach(function(g){
-    function go(){touched=true; clear(); stage(+g.getAttribute('data-m'));}
+    function go(){var k=+g.getAttribute('data-m'); touched=true; clear(); stage(k); mark(k); show(k);}
     g.addEventListener('click',go);
     g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
   });
